@@ -293,7 +293,7 @@
                                             <td class="text-end fw-bold"><?= number_format($total, 0, ',', '.') ?></td>
                                         </tr>
                                         <tr>
-                                            <td>- Pembayaran Liabilitas Lancar lain-lain</td>
+                                            <td>- Kerugian luar Biasa</td>
                                             <?php
                                             $total = 0;
                                             $arr = isset($pembayaran_liabilitas_lainnya) ? $pembayaran_liabilitas_lainnya : array_fill(1, 12, 0);

@@ -547,7 +547,12 @@
                                                 }
                                             }
                                             if (isset($c['total_tahun'])) {
-                                                $sub['jumlah'] += $c['total_tahun'];
+                                                // $sub['jumlah'] += $c['total_tahun'];
+                                                $sub['jumlah'] = array_sum([
+                                                    $sub['jan'], $sub['feb'], $sub['mar'], $sub['apr'],
+                                                    $sub['mei'], $sub['jun'], $sub['jul'], $sub['agu'],
+                                                    $sub['sep'], $sub['okt'], $sub['nov'], $sub['des']
+                                                ]);
                                             }
 
                                             // 2. Tambahkan Subtotal ke Grand Total

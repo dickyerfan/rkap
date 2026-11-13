@@ -118,7 +118,8 @@ class pengeluaran_non_ops extends MY_Controller
             $this->db->where('kode', '50.05.04')
                 ->or_where('kode', '50.01')
                 ->or_where('kode', '62.03.03')
-                ->or_where('kode', '62.03.06');
+                ->or_where('kode', '62.03.06')
+                ->or_where('kode', '99.01.01');
 
             $data['no_per_id'] = $this->db->get('no_per')->result();
 
@@ -211,6 +212,35 @@ class pengeluaran_non_ops extends MY_Controller
                 $grouped[$kode][$bulan] += $row[$bulan];
             }
             $grouped[$kode]['total_tahun'] += $row['total_tahun'];
+        }
+
+        // 🔧 Kode 99.01.01 (Kerugian Luar Biasa) dilaporkan di Laporan Arus Kas
+        // di bawah kode 50.01 Pembayaran Liabilitas Lancar lain-lain.
+        // Nilainya digabung ke 50.01 sebelum proses delete/insert.
+        $map_kode_arus_kas = [
+            '99.01.01' => '50.01',
+        ];
+
+        foreach ($map_kode_arus_kas as $kode_asal => $kode_tujuan) {
+            if (!isset($grouped[$kode_asal])) {
+                continue;
+            }
+
+            if (!isset($grouped[$kode_tujuan])) {
+                $grouped[$kode_tujuan] = $grouped[$kode_asal];
+            } else {
+                foreach ($grouped[$kode_asal] as $kolom => $nilai) {
+                    $grouped[$kode_tujuan][$kolom] += $nilai;
+                }
+            }
+
+            unset($grouped[$kode_asal]);
+
+            // hapus baris lama kode asal agar tidak tersisa sebagai data yatim
+            $this->db->where('YEAR(bulan)', $tahun);
+            $this->db->where('cabang_id', 23);
+            $this->db->where('no_per_id', $kode_asal);
+            $this->db->delete('rkap_arus_kas');
         }
 
         // Mapping nama bulan ke nomor bulan
