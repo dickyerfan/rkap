@@ -41,8 +41,10 @@ class Model_pengeluaran extends CI_Model
             ->or_like('n.kode', '91.01.21', 'after')
             ->or_like('n.kode', '91.01.22', 'after')
             ->or_like('n.kode', '91.01.23', 'after')
+            ->or_like('n.kode', '91.01.30', 'after')
             ->or_like('n.kode', '91.01.31', 'after')
             ->or_like('n.kode', '91.01.32', 'after')
+            ->or_like('n.kode', '91.01.40', 'after')
             ->or_like('n.kode', '91.01.41', 'after')
             ->or_like('n.kode', '91.01.42', 'after')
             ->or_like('n.kode', '91.02.10', 'after')
@@ -103,8 +105,10 @@ class Model_pengeluaran extends CI_Model
             ->or_like('n.kode', '92.01.21', 'after')
             ->or_like('n.kode', '92.01.22', 'after')
             ->or_like('n.kode', '92.01.23', 'after')
+            ->or_like('n.kode', '92.01.30', 'after')
             ->or_like('n.kode', '92.01.31', 'after')
             ->or_like('n.kode', '92.01.32', 'after')
+            ->or_like('n.kode', '92.01.40', 'after')
             ->or_like('n.kode', '92.01.41', 'after')
             ->or_like('n.kode', '92.01.42', 'after')
             ->or_like('n.kode', '92.02.10', 'after')
@@ -116,6 +120,7 @@ class Model_pengeluaran extends CI_Model
             ->or_like('n.kode', '92.03.20', 'after')
             ->or_like('n.kode', '92.03.30', 'after')
             ->or_like('n.kode', '92.03.90', 'after')
+            ->or_like('n.kode', '92.04.10', 'after')
             ->group_end();
 
         $this->db->group_by('r.no_per_id');
@@ -270,7 +275,6 @@ class Model_pengeluaran extends CI_Model
             ->or_like('n.kode', '96.08.07', 'after')
             ->or_like('n.kode', '96.08.08', 'after')
             ->or_like('n.kode', '96.08.09', 'after')
-            ->or_like('n.kode', '96.08.04', 'after')
             ->or_like('n.kode', '96.08.10', 'after')
             ->or_like('n.kode', '96.08.11', 'after')
             ->or_like('n.kode', '96.08.12', 'after')
