@@ -240,7 +240,7 @@ class Ringkasan extends CI_Controller
 		$data['investasi'] = $this->Model_investasi->get_rekap_per_akun($tahun);
 
 		$data['tahun'] = $tahun;
-		$data['title'] = 'RINGKASAN ANGGARAN PDAM KABUPATEN BONDOWOSO';
+		$data['title'] = 'RINGKASAN ANGGARAN PERUMDAM IJEN TIRTA BONDOWOSO';
 
 		$this->load->view('templates/header', $data);
 		$this->load->view('templates/navbar');
@@ -464,7 +464,7 @@ class Ringkasan extends CI_Controller
 		$data['investasi'] = $this->Model_investasi->get_rekap_per_akun($tahun);
 
 		$data['tahun'] = $tahun;
-		$data['title'] = 'RINGKASAN ANGGARAN PDAM KABUPATEN BONDOWOSO';
+		$data['title'] = 'RINGKASAN ANGGARAN PERUMDAM IJEN TIRTA BONDOWOSO';
 
 
 		// Setting PDF
