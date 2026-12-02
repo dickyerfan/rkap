@@ -24,7 +24,7 @@ class Model_pelanggan extends CI_Model
 
         if ($upk) {
             // detail per UPK
-            $this->db->select('rp.jumlah, upk.nama_upk');
+            $this->db->select('SUM(rp.jumlah) as jumlah, upk.nama_upk');
         } else {
             // konsolidasi semua UPK
             $this->db->select('SUM(rp.jumlah) as jumlah');
@@ -41,7 +41,12 @@ class Model_pelanggan extends CI_Model
         }
 
         $this->db->group_by('jp.nama_jp, kd.nama_kd, rp.bulan');
-        $this->db->order_by('kd.id_kd, jp.id_jp, rp.bulan');
+        if ($upk) {
+            $this->db->group_by('upk.nama_upk');
+        }
+        $this->db->order_by('MIN(kd.id_kd)', 'ASC', false);
+        $this->db->order_by('MIN(jp.id_jp)', 'ASC', false);
+        $this->db->order_by('rp.bulan', 'ASC');
 
         return $this->db->get()->result_array();
     }

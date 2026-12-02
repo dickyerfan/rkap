@@ -175,7 +175,8 @@ class Model_produksi_air extends CI_Model
             $this->db->where('p.id_upk', $upk);
         }
         $this->db->group_by(['jp.nama_jp', 'p.bulan']);
-        $this->db->order_by('jp.id_jp, p.bulan', 'ASC');
+        $this->db->order_by('MIN(jp.id_jp)', 'ASC', false);
+        $this->db->order_by('p.bulan', 'ASC');
         $rows = $this->db->get()->result_array();
 
         $air_terjual = [];

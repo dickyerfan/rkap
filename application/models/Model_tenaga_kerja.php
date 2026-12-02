@@ -13,7 +13,7 @@ class Model_tenaga_kerja extends CI_Model
 
         $query = $this->db->query("
         SELECT 
-            ptk.id_tk,
+            MAX(ptk.id_tk) AS id_tk,
             ptk.id_pegawai,
             ptk.bagian,
             ptk.kategori,

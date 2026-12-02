@@ -33,7 +33,7 @@ class Model_arus_kas extends CI_Model
         }
         $this->db->where('(' . implode(' OR ', $like_clauses) . ')');
 
-        $this->db->group_by(['kode_parent', 'bulan']);
+        $this->db->group_by(['kode_utama', 'kode_parent', 'bulan']);
         $query = $this->db->get()->result();
 
         // Siapkan array hasil akhir
@@ -79,7 +79,7 @@ class Model_arus_kas extends CI_Model
         }
         $this->db->where('(' . implode(' OR ', $like_clauses) . ')');
 
-        $this->db->group_by(['kode_parent', 'bulan']);
+        $this->db->group_by(['kode_utama', 'kode_parent', 'bulan']);
         $query = $this->db->get()->result();
 
         // Siapkan array hasil akhir
